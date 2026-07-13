@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leo Club of Kalsekar Technical Campus</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-bg"></div>
+  <div class="preloader-content">
+    <div class="lion-container">
+      <svg class="lion-svg" id="lionSvg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Mane outer ring -->
+        <ellipse cx="200" cy="200" rx="155" ry="145" fill="none" stroke="#D4AF37" stroke-width="0.8" opacity="0.3"/>
+        <!-- Mane strands -->
+        <g class="lion-mane" opacity="0">
+          <path d="M200 55 Q165 75 155 100" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M200 55 Q235 75 245 100" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M155 70 Q130 90 125 120" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M245 70 Q270 90 275 120" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M120 105 Q100 130 100 160" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M280 105 Q300 130 300 160" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M105 160 Q90 190 100 220" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M295 160 Q310 190 300 220" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M110 220 Q105 250 120 275" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M290 220 Q295 250 280 275" stroke="#D4AF37" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M135 275 Q145 300 165 315" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <path d="M265 275 Q255 300 235 315" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+          <!-- Inner mane -->
+          <path d="M200 75 Q178 90 172 115" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M200 75 Q222 90 228 115" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M172 85 Q150 105 148 135" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M228 85 Q250 105 252 135" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M135 115 Q118 140 120 170" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M265 115 Q282 140 280 170" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>
+        </g>
+        <!-- Face outline -->
+        <path class="lion-face" d="M200 115 Q170 110 155 130 Q140 150 140 175 Q140 195 148 210 Q155 225 165 235 Q180 248 200 252 Q220 248 235 235 Q245 225 252 210 Q260 195 260 175 Q260 150 245 130 Q230 110 200 115Z" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0"/>
+        <!-- Eyes -->
+        <ellipse class="lion-eye-l" cx="176" cy="168" rx="9" ry="7" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0"/>
+        <ellipse class="lion-eye-r" cx="224" cy="168" rx="9" ry="7" fill="none" stroke="#D4AF37" stroke-width="1.5" opacity="0"/>
+        <circle class="lion-pupil-l" cx="176" cy="168" r="4" fill="#D4AF37" opacity="0"/>
+        <circle class="lion-pupil-r" cx="224" cy="168" r="4" fill="#D4AF37" opacity="0"/>
+        <!-- Eye glow -->
+        <circle class="eye-glow-l" cx="176" cy="168" r="12" fill="#D4AF37" opacity="0" filter="url(#goldGlow)"/>
+        <circle class="eye-glow-r" cx="224" cy="168" r="12" fill="#D4AF37" opacity="0" filter="url(#goldGlow)"/>
+        <!-- Nose -->
+        <path class="lion-nose" d="M193 193 Q200 188 207 193 Q204 202 200 204 Q196 202 193 193Z" fill="#D4AF37" opacity="0"/>
+        <!-- Mouth -->
+        <path class="lion-mouth" d="M200 204 Q190 212 185 218 M200 204 Q210 212 215 218" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0"/>
+        <!-- Whiskers -->
+        <line class="lion-whisker" x1="155" y1="200" x2="185" y2="198" stroke="#D4AF37" stroke-width="0.8" opacity="0"/>
+        <line class="lion-whisker" x1="155" y1="207" x2="185" y2="204" stroke="#D4AF37" stroke-width="0.8" opacity="0"/>
+        <line class="lion-whisker" x1="215" y1="198" x2="245" y2="200" stroke="#D4AF37" stroke-width="0.8" opacity="0"/>
+        <line class="lion-whisker" x1="215" y1="204" x2="245" y2="207" stroke="#D4AF37" stroke-width="0.8" opacity="0"/>
+        <!-- Crown detail -->
+        <path class="lion-crown" d="M175 118 L185 105 L200 115 L215 105 L225 118" stroke="#D4AF37" stroke-width="1.2" fill="none" opacity="0"/>
+        <!-- Defs -->
+        <defs>
+          <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+      </svg>
+      <!-- Particle canvas -->
+      <canvas class="preloader-particles" id="preloaderCanvas"></canvas>
+    </div>
+    <div class="preloader-logo" id="preloaderLogo">
+      <span class="preloader-logo-text">LEO CLUB</span>
+      <span class="preloader-logo-sub">KALSEKAR TECHNICAL CAMPUS</span>
+    </div>
+    <div class="preloader-tagline" id="preloaderTagline">UPRISE &bull; SERVE &bull; INSPIRE</div>
+  </div>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav" id="mainNav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand">
+      <div class="nav-brand-icon">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#D4AF37" stroke-width="1.2"/>
+          <path d="M20 8 Q15 12 13 17 Q11 22 13 27 Q15 32 20 34 Q25 32 27 27 Q29 22 27 17 Q25 12 20 8Z" fill="none" stroke="#D4AF37" stroke-width="1"/>
+          <circle cx="16" cy="18" r="2.5" fill="#D4AF37"/>
+          <circle cx="24" cy="18" r="2.5" fill="#D4AF37"/>
+        </svg>
+      </div>
+      <div class="nav-brand-text">
+        <span class="nav-brand-name">LEO CLUB</span>
+        <span class="nav-brand-sub">Kalsekar Technical Campus</span>
+      </div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" class="nav-link magnetic">About</a>
+      <a href="#departments" class="nav-link magnetic">Departments</a>
+      <a href="#team" class="nav-link magnetic">Team</a>
+      <a href="#events" class="nav-link magnetic">Events</a>
+      <a href="#achievements" class="nav-link magnetic">Achievements</a>
+      <a href="#contact" class="nav-link magnetic">Contact</a>
+    </div>
+    <a href="#join" class="nav-cta magnetic">Join Us</a>
+    <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<section class="hero" id="hero">
+  <div class="hero-bg">
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+    <div class="hero-gradient"></div>
+    <div class="hero-noise"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow reveal-word">
+        <span class="eyebrow-line"></span>
+        <span>UPRISE · SERVE · INSPIRE</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-title-line reveal-line">Leo Club</span>
+        <span class="hero-title-line hero-title-gold reveal-line">of Kalsekar</span>
+        <span class="hero-title-line reveal-line">Technical</span>
+        <span class="hero-title-line reveal-line">Campus</span>
+      </h1>
+      <p class="hero-sub reveal-fade">
+        Empowering the next generation of<br/>
+        leaders through service, fellowship, and<br/>
+        the pursuit of excellence.
+      </p>
+      <div class="hero-actions reveal-fade">
+        <a href="#join" class="btn-primary magnetic ripple">
+          <span>Join Us</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#about" class="btn-ghost magnetic">
+          <span>Explore More</span>
+        </a>
+      </div>
+      <div class="hero-stats reveal-fade">
+        <div class="hero-stat">
+          <span class="hero-stat-num">100+</span>
+          <span class="hero-stat-label">Members</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">50+</span>
+          <span class="hero-stat-label">Events</span>
+        </div>
+        <div class="hero-stat-divider"></div>
+        <div class="hero-stat">
+          <span class="hero-stat-num">25+</span>
+          <span class="hero-stat-label">Awards</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-lion-wrap" id="heroLionWrap">
+        <div class="hero-lion-glow"></div>
+        <svg class="hero-lion" id="heroLion" viewBox="0 0 500 560" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="lionBodyGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.25"/>
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="maneGrad" cx="50%" cy="45%" r="50%">
+              <stop offset="0%" stop-color="#F6E27A" stop-opacity="0.4"/>
+              <stop offset="70%" stop-color="#D4AF37" stop-opacity="0.2"/>
+              <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="heroGlow">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="softGlow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Background glow circle -->
+          <circle cx="250" cy="240" r="180" fill="url(#lionBodyGrad)"/>
+          <!-- Outer mane ring -->
+          <circle cx="250" cy="230" r="165" fill="none" stroke="#D4AF37" stroke-width="0.6" opacity="0.3" stroke-dasharray="4 6"/>
+          <circle cx="250" cy="230" r="148" fill="none" stroke="#D4AF37" stroke-width="0.4" opacity="0.2" stroke-dasharray="2 8"/>
+          <!-- Mane fill -->
+          <ellipse cx="250" cy="235" rx="142" ry="138" fill="url(#maneGrad)"/>
+          <!-- Mane outer strands -->
+          <path d="M250 92 Q225 108 218 135" stroke="#D4AF37" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M250 92 Q275 108 282 135" stroke="#D4AF37" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M215 98 Q188 118 180 148" stroke="#D4AF37" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M285 98 Q312 118 320 148" stroke="#D4AF37" stroke-width="1.8" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M180 118 Q155 145 150 178" stroke="#D4AF37" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M320 118 Q345 145 350 178" stroke="#D4AF37" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M152 178 Q132 210 138 245" stroke="#D4AF37" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M348 178 Q368 210 362 245" stroke="#D4AF37" stroke-width="1.6" fill="none" stroke-linecap="round" opacity="0.7"/>
+          <path d="M138 248 Q130 285 148 315" stroke="#D4AF37" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M362 248 Q370 285 352 315" stroke="#D4AF37" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.6"/>
+          <path d="M152 318 Q162 345 182 362" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M348 318 Q338 345 318 362" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <!-- Inner mane -->
+          <path d="M250 108 Q232 120 228 145" stroke="#F6E27A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M250 108 Q268 120 272 145" stroke="#F6E27A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M228 112 Q208 130 206 158" stroke="#F6E27A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M272 112 Q292 130 294 158" stroke="#F6E27A" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M195 142 Q175 165 175 195" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.4"/>
+          <path d="M305 142 Q325 165 325 195" stroke="#F6E27A" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.4"/>
+          <!-- Face -->
+          <path d="M250 148 Q215 142 196 168 Q178 195 178 225 Q178 252 190 270 Q205 290 250 298 Q295 290 310 270 Q322 252 322 225 Q322 195 304 168 Q285 142 250 148Z" fill="#0a1628" stroke="#D4AF37" stroke-width="1.5" opacity="0.92"/>
+          <!-- Forehead detail -->
+          <path d="M225 155 Q250 148 275 155" stroke="#D4AF37" stroke-width="0.8" fill="none" opacity="0.5"/>
+          <path d="M235 150 Q250 144 265 150" stroke="#D4AF37" stroke-width="0.6" fill="none" opacity="0.4"/>
+          <!-- Brow ridge -->
+          <path d="M205 200 Q220 192 232 196" stroke="#D4AF37" stroke-width="1.2" fill="none" opacity="0.7"/>
+          <path d="M268 196 Q280 192 295 200" stroke="#D4AF37" stroke-width="1.2" fill="none" opacity="0.7"/>
+          <!-- Eyes -->
+          <ellipse cx="222" cy="212" rx="14" ry="11" fill="#0F172A" stroke="#D4AF37" stroke-width="1.5"/>
+          <ellipse cx="278" cy="212" rx="14" ry="11" fill="#0F172A" stroke="#D4AF37" stroke-width="1.5"/>
+          <ellipse cx="222" cy="212" rx="7" ry="6" fill="#D4AF37" opacity="0.9"/>
+          <ellipse cx="278" cy="212" rx="7" ry="6" fill="#D4AF37" opacity="0.9"/>
+          <circle cx="222" cy="212" r="4" fill="#0a0a0a"/>
+          <circle cx="278" cy="212" r="4" fill="#0a0a0a"/>
+          <circle cx="224" cy="210" r="2" fill="white" opacity="0.7"/>
+          <circle cx="280" cy="210" r="2" fill="white" opacity="0.7"/>
+          <!-- Eye glow -->
+          <ellipse cx="222" cy="212" rx="16" ry="13" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5" filter="url(#softGlow)"/>
+          <ellipse cx="278" cy="212" rx="16" ry="13" fill="none" stroke="#D4AF37" stroke-width="1" opacity="0.5" filter="url(#softGlow)"/>
+          <!-- Nose bridge -->
+          <line x1="250" y1="210" x2="250" y2="248" stroke="#D4AF37" stroke-width="0.6" opacity="0.4"/>
+          <!-- Nose -->
+          <path d="M238 248 Q250 242 262 248 Q258 260 250 264 Q242 260 238 248Z" fill="#D4AF37" opacity="0.85"/>
+          <!-- Cheekbones -->
+          <path d="M196 230 Q205 240 208 255" stroke="#D4AF37" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <path d="M304 230 Q295 240 292 255" stroke="#D4AF37" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <!-- Mouth -->
+          <path d="M250 264 Q237 275 230 284 M250 264 Q263 275 270 284" stroke="#D4AF37" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.8"/>
+          <path d="M228 285 Q238 292 250 294 Q262 292 272 285" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.5"/>
+          <!-- Whiskers -->
+          <line x1="190" y1="252" x2="228" y2="254" stroke="#D4AF37" stroke-width="0.8" opacity="0.6"/>
+          <line x1="190" y1="260" x2="228" y2="260" stroke="#D4AF37" stroke-width="0.8" opacity="0.6"/>
+          <line x1="190" y1="268" x2="228" y2="266" stroke="#D4AF37" stroke-width="0.8" opacity="0.5"/>
+          <line x1="272" y1="254" x2="310" y2="252" stroke="#D4AF37" stroke-width="0.8" opacity="0.6"/>
+          <line x1="272" y1="260" x2="310" y2="260" stroke="#D4AF37" stroke-width="0.8" opacity="0.6"/>
+          <line x1="272" y1="266" x2="310" y2="268" stroke="#D4AF37" stroke-width="0.8" opacity="0.5"/>
+          <!-- Crown / mane top -->
+          <path d="M210 148 L224 130 L250 142 L276 130 L290 148" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.7"/>
+          <path d="M224 130 L232 118 M250 142 L250 126 M276 130 L268 118" stroke="#D4AF37" stroke-width="1" fill="none" opacity="0.5"/>
+          <!-- Body hint -->
+          <path d="M195 298 Q180 320 178 355 Q180 380 195 395 Q222 410 250 412 Q278 410 305 395 Q320 380 322 355 Q320 320 305 298" fill="#0a1628" stroke="#D4AF37" stroke-width="1" opacity="0.6"/>
+          <path d="M215 400 Q230 430 250 445 Q270 430 285 400" stroke="#D4AF37" stroke-width="0.8" fill="none" opacity="0.4"/>
+          <!-- Chest detail -->
+          <path d="M225 310 Q250 305 275 310 Q265 330 250 335 Q235 330 225 310Z" fill="none" stroke="#D4AF37" stroke-width="0.7" opacity="0.4"/>
+          <!-- Paws hint -->
+          <ellipse cx="205" cy="480" rx="28" ry="14" fill="#0a1628" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          <ellipse cx="295" cy="480" rx="28" ry="14" fill="#0a1628" stroke="#D4AF37" stroke-width="1" opacity="0.5"/>
+          <path d="M185 478 L185 472 M196 480 L196 474 M207 481 L207 475 M218 480 L218 474 M228 478 L228 472" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+          <path d="M275 478 L275 472 M286 480 L286 474 M297 481 L297 475 M308 480 L308 474 M319 478 L319 472" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+          <!-- Tail -->
+          <path d="M320 350 Q360 340 380 360 Q400 380 390 420 Q380 450 370 460" stroke="#D4AF37" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <ellipse cx="368" cy="468" rx="18" ry="24" fill="none" stroke="#D4AF37" stroke-width="1.2" opacity="0.4"/>
+        </svg>
+        <!-- Orbit rings -->
+        <div class="orbit-ring orbit-1"></div>
+        <div class="orbit-ring orbit-2"></div>
+        <div class="orbit-ring orbit-3"></div>
+      </div>
+    </div>
+  </div>
+  <!-- Scroll indicator -->
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about" id="about">
+  <div class="about-inner container">
+    <div class="about-left">
+      <div class="section-eyebrow reveal-word">About Leo Club</div>
+      <h2 class="section-title reveal-line">Leaders Today,<br/><em>Change Makers</em><br/>Tomorrow.</h2>
+      <p class="about-body reveal-fade">
+        Leo Club of Kalsekar Technical Campus is a dynamic youth organization under Lions Clubs International, dedicated to developing tomorrow's leaders through service, fellowship, and professional growth. We believe that a single act of service can ignite a lifetime of leadership.
+      </p>
+      <a href="#about" class="btn-outline magnetic reveal-fade">Discover Our Story</a>
+    </div>
+    <div class="about-right">
+      <div class="about-visual">
+        <div class="about-art">
+          <svg viewBox="0 0 380 380" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="artGrad1" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.15"/>
+                <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="190" cy="190" r="155" fill="url(#artGrad1)" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="3 9" opacity="0.5"/>
+            <circle cx="190" cy="190" r="120" fill="none" stroke="#D4AF37" stroke-width="0.5" stroke-dasharray="2 6" opacity="0.4"/>
+            <circle cx="190" cy="190" r="85" fill="none" stroke="#F6E27A" stroke-width="0.4" opacity="0.3"/>
+            <!-- Leo International symbol -->
+            <text x="190" y="195" font-family="Cormorant Garamond" font-size="52" fill="#D4AF37" text-anchor="middle" dominant-baseline="middle" opacity="0.9" font-style="italic">Leo</text>
+            <text x="190" y="240" font-family="Manrope" font-size="9" fill="#D4AF37" text-anchor="middle" letter-spacing="6" opacity="0.6">INTERNATIONAL</text>
+            <!-- Decorative elements -->
+            <path d="M80 190 L110 190 M270 190 L300 190" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+            <path d="M190 80 L190 110 M190 270 L190 300" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+            <path d="M113 113 L134 134 M247 247 L268 268" stroke="#D4AF37" stroke-width="0.8" opacity="0.3"/>
+            <path d="M268 113 L247 134 M134 247 L113 268" stroke="#D4AF37" stroke-width="0.8" opacity="0.3"/>
+            <!-- Corner ornaments -->
+            <path d="M50 50 L50 70 M50 50 L70 50" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <path d="M330 50 L330 70 M330 50 L310 50" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <path d="M50 330 L50 310 M50 330 L70 330" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.5"/>
+            <path d="M330 330 L330 310 M330 330 L310 330" stroke="#D4AF37" stroke-width="1.5" fill="none" opacity="0.5"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card glass reveal-up">
+          <div class="stat-icon">
+            <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="15" r="7" stroke="#D4AF37" stroke-width="1.5"/><path d="M8 35 Q8 26 20 26 Q32 26 32 35" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="stat-num counter" data-target="100">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-desc">Active Members</div>
+        </div>
+        <div class="stat-card glass reveal-up" style="--delay:0.1s">
+          <div class="stat-icon">
+            <svg viewBox="0 0 40 40" fill="none"><rect x="8" y="10" width="24" height="22" rx="2" stroke="#D4AF37" stroke-width="1.5"/><path d="M14 6 L14 14 M26 6 L26 14" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/><path d="M8 20 L32 20" stroke="#D4AF37" stroke-width="1"/></svg>
+          </div>
+          <div class="stat-num counter" data-target="50">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-desc">Events Organized</div>
+        </div>
+        <div class="stat-card glass reveal-up" style="--delay:0.2s">
+          <div class="stat-icon">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 8 L20 32 M12 14 L20 8 L28 14" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 32 L30 32" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <div class="stat-num counter" data-target="10">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-desc">Social Causes</div>
+        </div>
+        <div class="stat-card glass reveal-up" style="--delay:0.3s">
+          <div class="stat-icon">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 6 L23 14 L32 15 L26 21 L27 30 L20 26 L13 30 L14 21 L8 15 L17 14Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="stat-num counter" data-target="25">0</div>
+          <div class="stat-plus">+</div>
+          <div class="stat-desc">Awards Won</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPARTMENTS SECTION -->
+<section class="departments" id="departments">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal-word">Our Divisions</div>
+      <h2 class="section-title text-center reveal-line">Our <em>Departments</em></h2>
+      <p class="section-sub reveal-fade">Each department is a powerhouse of talent, working in synergy to drive impactful initiatives across campus and community.</p>
+    </div>
+    <div class="dept-grid">
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Marketing">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <path d="M14 28 L22 20 L30 26 L38 18 L44 22" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M14 36 L44 36" stroke="#D4AF37" stroke-width="1" opacity="0.4"/>
+            <circle cx="44" cy="22" r="3" fill="#D4AF37" opacity="0.8"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Marketing</h3>
+        <p class="dept-desc">Crafting compelling narratives and building the Leo brand across digital and physical platforms.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Media" style="--delay:0.1s">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <rect x="14" y="18" width="28" height="20" rx="3" stroke="#D4AF37" stroke-width="1.8"/>
+            <circle cx="28" cy="28" r="5" stroke="#D4AF37" stroke-width="1.5"/>
+            <path d="M12 44 L44 44" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+            <line x1="28" y1="38" x2="28" y2="44" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Media</h3>
+        <p class="dept-desc">Documenting memories and stories through photography, videography, and digital media production.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Technical" style="--delay:0.2s">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <circle cx="28" cy="28" r="8" stroke="#D4AF37" stroke-width="1.8"/>
+            <path d="M28 14 L28 20 M28 36 L28 42 M14 28 L20 28 M36 28 L42 28" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M19 19 L23 23 M33 33 L37 37 M19 37 L23 33 M33 23 L37 19" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" opacity="0.6"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Technical</h3>
+        <p class="dept-desc">Driving technological innovation and leveraging digital tools to amplify the club's mission and reach.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Sports" style="--delay:0.3s">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <path d="M22 36 Q28 20 34 36" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M19 30 L37 30" stroke="#D4AF37" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="28" cy="18" r="4" stroke="#D4AF37" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Sports</h3>
+        <p class="dept-desc">Fostering teamwork, discipline, and sportsmanship through inter-college and community athletic events.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Fellowship" style="--delay:0.4s">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <path d="M20 24 Q20 18 28 18 Q36 18 36 24 Q36 30 28 34 Q20 30 20 24Z" stroke="#D4AF37" stroke-width="1.8"/>
+            <path d="M14 42 Q14 36 20 34 Q24 38 28 38 Q32 38 36 34 Q42 36 42 42" stroke="#D4AF37" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Fellowship</h3>
+        <p class="dept-desc">Building bonds that last a lifetime through social gatherings, mentorship programs, and community bonds.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="dept-card glass reveal-up magnetic-card" data-dept="Publication" style="--delay:0.5s">
+        <div class="dept-card-glow"></div>
+        <div class="dept-icon">
+          <svg viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="26" stroke="#D4AF37" stroke-width="0.8" opacity="0.4"/>
+            <rect x="15" y="14" width="26" height="32" rx="2" stroke="#D4AF37" stroke-width="1.8"/>
+            <line x1="20" y1="22" x2="36" y2="22" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+            <line x1="20" y1="28" x2="36" y2="28" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+            <line x1="20" y1="34" x2="30" y2="34" stroke="#D4AF37" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <h3 class="dept-name">Publication</h3>
+        <p class="dept-desc">Curating the Leo story through newsletters, magazines, and digital content that inspires the community.</p>
+        <div class="dept-arrow">
+          <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section class="team" id="team">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal-word">Core Leadership</div>
+      <h2 class="section-title text-center reveal-line">Meet Our <em>Team</em></h2>
+      <p class="section-sub reveal-fade">Driven by passion, guided by purpose — the faces behind Leo Club of Kalsekar Technical Campus.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card reveal-up" style="--delay:0s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #D4AF37, #8B6914)">
+          <span>LAK</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">President</div>
+          <div class="team-name">Leo Ali Khan</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+          </a>
+          <a href="#" class="social-icon" aria-label="Instagram">
+            <svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.1s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #F6E27A, #D4AF37)">
+          <span>LSM</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Vice President</div>
+          <div class="team-name">Leo Shams Maruf</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.2s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #b8860b, #D4AF37)">
+          <span>LSN</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Secretary</div>
+          <div class="team-name">Leo Shaikh Nashra</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.3s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #D4AF37, #f0c040)">
+          <span>LSMA</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Treasurer</div>
+          <div class="team-name">Leo Shaikh Mohd Ali</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.4s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #8B6914, #D4AF37)">
+          <span>LSA</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Marketing Head</div>
+          <div class="team-name">Leo Shaikh Arman</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.5s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #D4AF37, #8B6914)">
+          <span>LSALT</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Media Head</div>
+          <div class="team-name">Leo Shaikh Altaf</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+      <div class="team-card reveal-up" style="--delay:0.6s">
+        <div class="team-avatar" style="--grad: linear-gradient(135deg, #c9a227, #f0d060)">
+          <span>LRD</span>
+          <div class="avatar-ring"></div>
+        </div>
+        <div class="team-info">
+          <div class="team-role">Publication Head</div>
+          <div class="team-name">Leo Rida Dhanse</div>
+        </div>
+        <div class="team-socials">
+          <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 20 20" fill="none"><rect x="2" y="2" width="16" height="16" rx="3" stroke="currentColor" stroke-width="1.2"/><path d="M6 8.5V14M6 6V6.5M10 14V10.5Q10 8.5 12 8.5Q14 8.5 14 10.5V14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
+          <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="14" height="14" rx="4" stroke="currentColor" stroke-width="1.2"/><circle cx="10" cy="10" r="3.5" stroke="currentColor" stroke-width="1.2"/><circle cx="14.5" cy="5.5" r="1" fill="currentColor"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section class="events" id="events">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal-word">What We Do</div>
+      <h2 class="section-title text-center reveal-line">Upcoming <em>Events</em></h2>
+    </div>
+    <div class="events-grid">
+      <div class="event-card glass reveal-up">
+        <div class="event-art event-art-1">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="evGrad1" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#2a5c2a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="url(#evGrad1)"/>
+            <circle cx="150" cy="90" r="50" fill="none" stroke="#4a9c4a" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.4"/>
+            <path d="M150 50 Q130 55 125 70 Q120 90 130 105 Q140 115 150 118 Q160 115 170 105 Q180 90 175 70 Q170 55 150 50Z" fill="none" stroke="#6cbb6c" stroke-width="1.5" opacity="0.8"/>
+            <path d="M130 90 Q150 82 170 90 Q165 110 150 115 Q135 110 130 90Z" fill="#4a9c4a" opacity="0.4"/>
+            <line x1="150" y1="118" x2="150" y2="145" stroke="#4a9c4a" stroke-width="1.5" opacity="0.7"/>
+            <path d="M138 130 Q150 135 162 130" stroke="#4a9c4a" stroke-width="1" fill="none" opacity="0.5"/>
+            <text x="150" y="170" font-family="Manrope" font-size="10" fill="#6cbb6c" text-anchor="middle" letter-spacing="3" opacity="0.8">PLANTATION DRIVE</text>
+          </svg>
+        </div>
+        <div class="event-content">
+          <div class="event-date">
+            <span class="event-day">25</span>
+            <span class="event-month">MAY</span>
+          </div>
+          <div class="event-details">
+            <h3 class="event-title">Tree Plantation Drive</h3>
+            <p class="event-desc">Let's plant trees and build a better tomorrow, one seedling at a time.</p>
+          </div>
+          <a href="#" class="event-link">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="event-card glass reveal-up" style="--delay:0.15s">
+        <div class="event-art event-art-2">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="evGrad2" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#5c1a1a" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="url(#evGrad2)"/>
+            <circle cx="150" cy="90" r="45" fill="none" stroke="#c04040" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.4"/>
+            <path d="M150 55 Q140 60 135 72 Q130 90 140 105 Q145 112 150 114 Q155 112 160 105 Q170 90 165 72 Q160 60 150 55Z" fill="#c04040" opacity="0.3" stroke="#c04040" stroke-width="1.5"/>
+            <path d="M135 80 L150 72 L165 80 L160 100 L150 106 L140 100Z" fill="none" stroke="#e06060" stroke-width="1" opacity="0.6"/>
+            <text x="150" y="155" font-family="Manrope" font-size="9" fill="#e06060" text-anchor="middle" letter-spacing="3" opacity="0.7">BLOOD DONATION</text>
+            <circle cx="150" cy="90" r="12" fill="#c04040" opacity="0.6"/>
+            <path d="M146 90 L154 90 M150 86 L150 94" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+          </svg>
+        </div>
+        <div class="event-content">
+          <div class="event-date">
+            <span class="event-day">10</span>
+            <span class="event-month">JUN</span>
+          </div>
+          <div class="event-details">
+            <h3 class="event-title">Blood Donation Camp</h3>
+            <p class="event-desc">Donate blood, save lives and be a hero to someone who needs it most.</p>
+          </div>
+          <a href="#" class="event-link">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="event-card glass reveal-up" style="--delay:0.3s">
+        <div class="event-art event-art-3">
+          <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="evGrad3" cx="50%" cy="50%" r="60%">
+                <stop offset="0%" stop-color="#1a2e5c" stop-opacity="0.9"/>
+                <stop offset="100%" stop-color="#0F172A" stop-opacity="0.95"/>
+              </radialGradient>
+            </defs>
+            <rect width="300" height="200" fill="url(#evGrad3)"/>
+            <circle cx="150" cy="90" r="45" fill="none" stroke="#4060c0" stroke-width="0.8" stroke-dasharray="3 5" opacity="0.4"/>
+            <polygon points="150,55 185,100 150,115 115,100" fill="none" stroke="#6080e0" stroke-width="1.5" opacity="0.7"/>
+            <path d="M140 80 L160 80 L165 100 L150 110 L135 100Z" fill="#4060c0" opacity="0.3"/>
+            <path d="M135 95 L165 95" stroke="#6080e0" stroke-width="1" opacity="0.5"/>
+            <text x="150" y="155" font-family="Manrope" font-size="9" fill="#8090e0" text-anchor="middle" letter-spacing="3" opacity="0.7">LEADERSHIP SUMMIT</text>
+          </svg>
+        </div>
+        <div class="event-content">
+          <div class="event-date">
+            <span class="event-day">18</span>
+            <span class="event-month">JUL</span>
+          </div>
+          <div class="event-details">
+            <h3 class="event-title">Leadership Summit</h3>
+            <p class="event-desc">An inspiring full-day seminar featuring industry leaders and Leo District mentors.</p>
+          </div>
+          <a href="#" class="event-link">
+            <svg viewBox="0 0 20 20" fill="none"><path d="M5 10h10M11 6l4 4-4 4" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="section-action reveal-fade">
+      <a href="#events" class="btn-outline magnetic">View All Events</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS SECTION -->
+<section class="achievements" id="achievements">
+  <div class="achievements-bg">
+    <div class="achievements-noise"></div>
+  </div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow light reveal-word">Recognition</div>
+      <h2 class="section-title text-center light reveal-line">Our <em>Achievements</em></h2>
+    </div>
+    <div class="achieve-grid">
+      <div class="achieve-item reveal-up">
+        <div class="achieve-icon">
+          <svg viewBox="0 0 60 60" fill="none"><path d="M30 10 L34 22 L47 22 L37 30 L41 43 L30 35 L19 43 L23 30 L13 22 L26 22Z" stroke="#D4AF37" stroke-width="1.5" fill="none"/><circle cx="30" cy="30" r="26" stroke="#D4AF37" stroke-width="0.5" opacity="0.3"/></svg>
+        </div>
+        <div class="achieve-num counter" data-target="25">0</div>
+        <div class="achieve-plus">+</div>
+        <div class="achieve-label">District Awards</div>
+      </div>
+      <div class="achieve-item reveal-up" style="--delay:0.1s">
+        <div class="achieve-icon">
+          <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="26" r="14" stroke="#D4AF37" stroke-width="1.5"/><path d="M20 26 L30 46 L40 26" stroke="#D4AF37" stroke-width="1.2" stroke-linejoin="round"/><path d="M14 50 L46 50" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="achieve-num counter" data-target="5">0</div>
+        <div class="achieve-label">Best Leo Club</div>
+      </div>
+      <div class="achieve-item reveal-up" style="--delay:0.2s">
+        <div class="achieve-icon">
+          <svg viewBox="0 0 60 60" fill="none"><rect x="12" y="18" width="36" height="28" rx="3" stroke="#D4AF37" stroke-width="1.5"/><path d="M12 28 L48 28" stroke="#D4AF37" stroke-width="1"/><path d="M22 38 L38 38 M22 34 L32 34" stroke="#D4AF37" stroke-width="1" stroke-linecap="round" opacity="0.6"/></svg>
+        </div>
+        <div class="achieve-num counter" data-target="3">0</div>
+        <div class="achieve-label">MD Conventions</div>
+      </div>
+      <div class="achieve-item reveal-up" style="--delay:0.3s">
+        <div class="achieve-icon">
+          <svg viewBox="0 0 60 60" fill="none"><path d="M20 45 Q20 35 30 35 Q40 35 40 45" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/><circle cx="30" cy="24" r="10" stroke="#D4AF37" stroke-width="1.5"/><path d="M14 50 L46 50" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" opacity="0.4"/></svg>
+        </div>
+        <div class="achieve-num counter" data-target="500">0</div>
+        <div class="achieve-plus">+</div>
+        <div class="achieve-label">Lives Impacted</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner" id="join">
+  <div class="cta-bg">
+    <div class="cta-noise"></div>
+    <div class="cta-gradient"></div>
+    <div class="cta-lion-watermark">
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" opacity="0.06">
+        <circle cx="150" cy="150" r="130" fill="none" stroke="white" stroke-width="1"/>
+        <text x="150" y="165" font-family="Cormorant Garamond" font-size="80" fill="white" text-anchor="middle" font-style="italic">L</text>
+      </svg>
+    </div>
+  </div>
+  <div class="container">
+    <div class="cta-inner reveal-fade">
+      <div class="cta-eyebrow">Be A Part Of Something</div>
+      <h2 class="cta-title">Bigger Than<br/><em>Yourself.</em></h2>
+      <p class="cta-sub">Step into a legacy of service, leadership, and lifelong brotherhood. The Leo family is waiting for you.</p>
+      <a href="#contact" class="btn-gold magnetic ripple">
+        <span>Join Leo Club</span>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-eyebrow reveal-word">Get In Touch</div>
+      <h2 class="section-title text-center reveal-line"><em>Contact</em> Us</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-fade">
+        <div class="contact-item glass">
+          <div class="contact-icon">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M14 2C8.5 2 4 6.5 4 12C4 18 14 26 14 26C14 26 24 18 24 12C24 6.5 19.5 2 14 2Z" stroke="#D4AF37" stroke-width="1.5"/><circle cx="14" cy="12" r="4" stroke="#D4AF37" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Address</div>
+            <div class="contact-value">New Panvel, Navi Mumbai, Maharashtra, India</div>
+          </div>
+        </div>
+        <div class="contact-item glass">
+          <div class="contact-icon">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M6 6 L22 6 L22 20 L6 20 Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/><path d="M6 6 L14 14 L22 6" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-value">leoclub@aiktc.edu.in</div>
+          </div>
+        </div>
+        <div class="contact-item glass">
+          <div class="contact-icon">
+            <svg viewBox="0 0 28 28" fill="none"><path d="M6 8 Q6 6 8 6 L12 6 L14 12 L11 15 Q13 19 17 21 L20 18 L26 20 L26 24 Q26 26 24 26 Q10 26 6 8Z" stroke="#D4AF37" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div>
+            <div class="contact-label">Phone</div>
+            <div class="contact-value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-socials">
+          <a href="#" class="social-btn magnetic">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V16M7 8V8.5M11 16V11.5Q11 8 13.5 8Q16 8 16 11.5V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            LinkedIn
+          </a>
+          <a href="#" class="social-btn magnetic">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+            Instagram
+          </a>
+          <a href="#" class="social-btn magnetic">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 6 Q4 4 6 4 H18 Q20 4 20 6 V14 Q20 16 18 16 H13 L8 20 V16 H6 Q4 16 4 14 Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            YouTube
+          </a>
+        </div>
+      </div>
+      <form class="contact-form glass reveal-up" onsubmit="return false;">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Leo Ali Khan" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="you@example.com" class="form-input"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us about yourself or your query..." class="form-input" rows="4"></textarea>
+        </div>
+        <button type="submit" class="btn-primary magnetic ripple">
+          <span>Send Message</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo">
+            <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg" width="50" height="50">
+              <circle cx="25" cy="25" r="22" stroke="#D4AF37" stroke-width="1.2"/>
+              <path d="M25 10 Q20 14 18 20 Q16 26 18 32 Q20 37 25 40 Q30 37 32 32 Q34 26 32 20 Q30 14 25 10Z" fill="none" stroke="#D4AF37" stroke-width="1.2"/>
+              <circle cx="21" cy="22" r="3" fill="#D4AF37"/>
+              <circle cx="29" cy="22" r="3" fill="#D4AF37"/>
+              <path d="M21 28 Q25 32 29 28" stroke="#D4AF37" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div>
+              <div class="footer-brand-name">LEO CLUB</div>
+              <div class="footer-brand-sub">Kalsekar Technical Campus</div>
+            </div>
+          </div>
+          <p class="footer-tagline">Uprise. Serve. Inspire.<br/><span>Together, we lead.</span><br/><span>Together, we create impact.</span></p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#departments">Departments</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#achievements">Achievements</a></li>
+            <li><a href="#">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>+91 98765 43210</li>
+            <li>leoclub@aiktc.edu.in</li>
+            <li>New Panvel, Navi Mumbai,<br/>Maharashtra, India</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">Follow Us</h4>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-link" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M7 8V16M7 8V8.5M11 16V11.5Q11 8 13.5 8Q16 8 16 11.5V16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="YouTube">
+              <svg viewBox="0 0 24 24" fill="none"><rect x="2" y="5" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M10 9 L15 12 L10 15 Z" fill="currentColor"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© 2025 Leo Club of Kalsekar Technical Campus. All Rights Reserved.</p>
+      <p>Designed with <span class="heart">♥</span> by Leo Club Team</p>
+    </div>
+  </div>
+  <!-- Watermark lion -->
+  <div class="footer-watermark">
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="200" cy="200" r="160" stroke="white" stroke-width="0.5"/>
+      <text x="200" y="225" font-family="Cormorant Garamond" font-size="120" fill="white" text-anchor="middle" font-style="italic">L</text>
+    </svg>
+  </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
